@@ -44,3 +44,12 @@ jobs:
 
       - name: Assemble library
         run: gradle --no-daemon :core-contract:assembleDebug
+
+      - name: Publish release variant to local Maven repository
+        run: gradle --no-daemon :core-contract:publishReleasePublicationToMavenLocal
+
+      - name: Verify Maven artifact
+        run: |
+          test -s "$HOME/.m2/repository/com/github/Aurionyx-Corp/Aurionyx-Core/core-contract/0.1.0/core-contract-0.1.0.aar"
+          test -s "$HOME/.m2/repository/com/github/Aurionyx-Corp/Aurionyx-Core/core-contract/0.1.0/core-contract-0.1.0.pom"
+          test -s "$HOME/.m2/repository/com/github/Aurionyx-Corp/Aurionyx-Core/core-contract/0.1.0/core-contract-0.1.0-sources.jar"
