@@ -53,3 +53,6 @@ jobs:
           test -s "$HOME/.m2/repository/com/github/Aurionyx-Corp/Aurionyx-Core/core-contract/0.1.0/core-contract-0.1.0.aar"
           test -s "$HOME/.m2/repository/com/github/Aurionyx-Corp/Aurionyx-Core/core-contract/0.1.0/core-contract-0.1.0.pom"
           test -s "$HOME/.m2/repository/com/github/Aurionyx-Corp/Aurionyx-Core/core-contract/0.1.0/core-contract-0.1.0-sources.jar"
+
+      - name: Compile isolated Android consumer against Maven artifact
+        run: gradle --no-daemon -p consumer-smoke compileDebugKotlin
