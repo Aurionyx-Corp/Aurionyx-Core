@@ -1,6 +1,6 @@
 # Aurionyx-Core
 
-**The shared Android foundation for the AURIONYX app ecosystem.**
+**The shared Android foundation developed by Aurionyx Corporation for its app ecosystem.**
 
 Aurionyx-Core is a small, local-first Android library for stable app identities, versioned inter-app contracts, safe media handoff, and capability discovery.
 
@@ -68,3 +68,7 @@ The dependency coordinate is a candidate until the matching `0.1.0` Git tag is b
 Do not add Core to production apps as a remote dependency until CI passes, the pinned JitPack artifact is verified, and at least two consumer builds succeed.
 
 See [CHANGELOG.md](CHANGELOG.md) and [docs/SECURITY.md](docs/SECURITY.md).
+
+---
+
+**Maintained by Aurionyx Corporation.**
