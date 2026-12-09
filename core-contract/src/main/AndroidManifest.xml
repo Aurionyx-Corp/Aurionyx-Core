@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="com.aurionyx.laplayer" />
+        <package android:name="com.aurionyx.ldock" />
+        <package android:name="com.aurionyx.lafiles" />
+        <package android:name="com.aurionyx.meditation" />
+    </queries>
+</manifest>
