@@ -28,7 +28,31 @@ With JDK 17 and Android SDK installed:
 ```bash
 gradle :core-contract:testDebugUnitTest
 gradle :core-contract:assembleDebug
+gradle :core-contract:publishReleasePublicationToMavenLocal
 ```
+
+## Candidate distribution: JitPack
+
+The intended first distribution route is JitPack, so the public library can be consumed without paid infrastructure or publishing credentials. This is **not released yet**: the first version must be tagged and successfully built by JitPack before any app uses it.
+
+For consumers, add JitPack to `dependencyResolutionManagement.repositories` in the root `settings.gradle.kts`:
+
+```kotlin
+maven {
+    url = uri("https://jitpack.io")
+    content {
+        includeGroup("com.github.Aurionyx-Corp.Aurionyx-Core")
+    }
+}
+```
+
+Then add this pinned dependency to the Android app module:
+
+```kotlin
+implementation("com.github.Aurionyx-Corp.Aurionyx-Core:core-contract:0.1.0")
+```
+
+The dependency coordinate is a candidate until the matching `0.1.0` Git tag is built and resolved successfully on JitPack. Do not use a moving branch snapshot in production apps.
 
 ## Compatibility and security
 
@@ -41,6 +65,6 @@ gradle :core-contract:assembleDebug
 
 ## Release policy
 
-This repository is not yet a published Maven artifact. Do not add it to production apps as a remote dependency until CI passes, a pinned distribution method is verified, and at least two consumer builds succeed.
+Do not add Core to production apps as a remote dependency until CI passes, the pinned JitPack artifact is verified, and at least two consumer builds succeed.
 
 See [CHANGELOG.md](CHANGELOG.md) and [docs/SECURITY.md](docs/SECURITY.md).
