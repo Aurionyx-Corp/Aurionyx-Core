@@ -1,5 +1,6 @@
 package com.aurionyx.core.contract
 
+import android.content.Intent
 import android.net.Uri
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -92,4 +93,39 @@ class MediaHandoffTest {
             positionMs = -1L
         )
     }
+    @Test
+    fun parserRejectsUnsupportedActions() {
+        val result = MediaHandoff.parse(
+            Intent("com.example.UNSUPPORTED"),
+            RuntimeEnvironment.getApplication().contentResolver
+        )
+        assertTrue(result.isFailure)
+    }
+
+    @Test
+    fun parserRejectsMissingAndNonContentUris() {
+        val resolver = RuntimeEnvironment.getApplication().contentResolver
+        val missing = MediaHandoff.parse(Intent(AurionyxActions.ACTION_PLAY_AT), resolver)
+        val fileUri = Intent(AurionyxActions.ACTION_PLAY_AT).apply {
+            data = Uri.parse("file:///storage/emulated/0/Music/track.mp3")
+        }
+        val nonContent = MediaHandoff.parse(fileUri, resolver)
+
+        assertTrue(missing.isFailure)
+        assertTrue(nonContent.isFailure)
+    }
+
+    @Test
+    fun parserRejectsContentUrisWithoutProviderMimeType() {
+        val intent = Intent(AurionyxActions.ACTION_PLAY_AT).apply {
+            data = Uri.parse("content://unknown.aurionyx.test/audio/1")
+        }
+        val result = MediaHandoff.parse(
+            intent,
+            RuntimeEnvironment.getApplication().contentResolver
+        )
+
+        assertTrue(result.isFailure)
+    }
+
 }
