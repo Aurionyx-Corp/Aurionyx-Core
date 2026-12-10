@@ -2,7 +2,7 @@ name: Android Core CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/media-handoff-contract-v0.2]
   pull_request:
     branches: [main]
   workflow_dispatch:
