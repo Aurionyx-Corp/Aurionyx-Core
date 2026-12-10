@@ -20,5 +20,7 @@ object AurionyxActions {
     const val ACTION_PLAY_AT = "com.aurionyx.laplayer.ACTION_PLAY_AT"
     const val EXTRA_TRACK_URI = "extra_track_uri"
     const val EXTRA_TRACK_TITLE = "extra_track_title"
+    const val EXTRA_ARTIST = "extra_artist"
+    const val EXTRA_DURATION_MS = "extra_duration_ms"
     const val EXTRA_POSITION_MS = "extra_position_ms"
 }
